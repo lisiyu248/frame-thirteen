@@ -270,6 +270,7 @@ paras=x=>textOf(x).split('\n\n').map(l=>'<p>'+l+'</p>').join(''),
 key='ginkgo.frame13.edition2',blank=()=>({n:1,phase:'before',p:0,opened:false,solved:[],h:0,skips:[],v:null,undo:[],memory:{},end:false})
 let state=blank(),canSave=true,fx=false,ctx
 try{let old=JSON.parse(localStorage.getItem(key));if(old&&old.memory&&old.n>=1&&old.n<=10)state=old;fx=localStorage.getItem(key+'.fx')==='y'}catch{canSave=false}
+if(state.n===4 && state.phase==='play' && state.v?.order?.length!==5){state.v={order:[1,3,4,2,0],focus:-1};state.undo=[];state.h=0}
 function save(){try{localStorage.setItem(key,JSON.stringify(state));localStorage.setItem(key+'.fx',fx?'y':'n')}catch{canSave=false}}
 function fxIcon(){$('fx').innerHTML='<svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 8H6L11 4V18L6 14H2Z"/><path d="'+(fx?'M15 7Q19 11 15 15M18 4Q24 11 18 18':'M15 9l5 5m0-5-5 5')+'"/></svg>';$('fx').setAttribute('aria-pressed',String(fx));$('fx').title=fx?'关闭翻页和快门音效':'开启翻页和快门音效'}
 function soundSwitch(){fx=!fx;fxIcon();save();rustle(true)}
@@ -496,23 +497,23 @@ chapters[3]={
 
 ;
 ;(() => {
-  const names=['西贝妈妈','西贝爸爸','西贝','瑞金','瑞金妈妈','瑞金爸爸']
-  const places=[[50,10],[82,31],[82,69],[50,90],[18,69],[18,31]]
-  const adjacent=(a,b)=>[1,5].includes(Math.abs(a-b))
+  const names=['西贝妈妈','西贝','瑞金','瑞金妈妈','瑞金爸爸']
+  const places=[[50,10],[85,50],[50,90],[18,69],[18,31]]
+  const adjacent=(a,b)=>[1,4].includes(Math.abs(a-b))
   const seatingClues=[
-    '瑞金背后是门。她爸坐在靠窗的两个座位之一，跟她隔着一个人。',
-    '两对父母各自挨着坐。',
-    '西贝一边挨着瑞金，一边挨着他爸爸。'
+    '瑞金坐在背对门的位置。她爸靠窗，跟她隔着一个人。',
+    '瑞金妈妈挨着瑞金爸爸，但没挨着西贝妈妈。',
+    '西贝一边挨着瑞金，另一边坐着自己妈妈。'
   ]
   chapters[4]={
     title:'那顿没有吃完的晚饭',time:'14:05',
     before:[
-      ['六套餐具','小票上有一圈油印。两家人头一回见面，瑞金早到了半小时，站在圆桌旁，把六张手写的名卡摆了又摆。\n\n她记得那晚有人说，谈恋爱是一回事，结婚又是另一回事。说话的人正坐在她对面。','翻到小票背面'],
-      ['靠窗那两把椅子','她把席位图画在了小票背面。墨迹洇开了，只剩下窗和门。\n\n当时她还在想，婚礼那天就照这个顺序来。这样，爸爸可以跟喜欢钓鱼的人坐在一块儿。','把名卡摆回去']
+      ['五套餐具','小票上有一圈油印。两家人头一回见面，瑞金早到了半小时，站在圆桌旁，把五张手写的名卡摆了又摆。\n\n她记得那晚有人说，谈恋爱是一回事，结婚又是另一回事。说话的人正坐在她对面。','翻到小票背面'],
+      ['靠窗那两把椅子','她把席位图画在了小票背面。墨迹洇开了，只剩下窗和门。\n\n当时她还在想，婚礼那天就照这个顺序来。妈妈眼睛不好，不方便夹菜。坐得近一点，自己就能照应她。','把名卡摆回去']
     ],
     task:'坐在她对面的人',
-    rule:'依次点两张名卡交换座位。还原六人的位置，再核对那晚的记忆。',
-    init:()=>({order:[2,0,4,5,3,1],focus:-1}),
+    rule:'依次点两张名卡交换座位。还原五人的位置，再核对那晚的记忆。',
+    init:()=>({order:[1,3,4,2,0],focus:-1}),
     view(s){
       return `<style>
         .dining4{position:relative;width:min(100%,390px);aspect-ratio:1.24;margin:14px auto 8px;isolation:isolate}
@@ -528,7 +529,7 @@ chapters[3]={
         <ellipse cx="180" cy="148" rx="120" ry="113" fill="#121615" opacity=".36"/>
         <circle cx="180" cy="145" r="112" fill="url(#oak4)" stroke="#d3a66e" stroke-width="2"/>
         <circle cx="180" cy="145" r="103" fill="none" stroke="#e5c688" opacity=".4"/>
-        ${many(6,i=>`<g transform="rotate(${i*60} 180 145)">
+        ${many(5,i=>`<g transform="rotate(${[0,90,180,240,300][i]} 180 145)">
           <circle cx="180" cy="67" r="17" fill="#e1ceb0"/><circle cx="180" cy="67" r="12" stroke="#9d7451" fill="#f3e7d0"/>
           <path d="M155 51v38M158 51v38" stroke="#3a2a19" stroke-width="2"/><circle cx="203" cy="74" r="7" stroke="#efddc1" stroke-width="2" fill="#804419"/>
         </g>`)}
@@ -545,11 +546,11 @@ chapters[3]={
     },
     act(s,i){
       if(i===6){
-        const [xm,xf,x,r,rm,rf]=names.map((_,k)=>s.order.indexOf(k))
-        if(r!==3)return '瑞金记得自己背后有人来来往往，外套总从椅背上滑下来。'
-        if(![4,5].includes(rf)||Math.abs(r-rf)!==2)return '瑞金爸爸靠窗坐，中间隔着一个人，给她递来一碗汤。'
-        if(!adjacent(rm,rf)||!adjacent(xm,xf))return '那天，两位妈妈都挨着自己的丈夫坐。'
-        if(!adjacent(x,r)||!adjacent(x,xf))return '西贝的两边应该是瑞金和他爸爸。'
+        const [xm,x,r,rm,rf]=names.map((_,k)=>s.order.indexOf(k))
+        if(r!==2)return '瑞金记得自己背后有人来来往往，外套总从椅背上滑下来。'
+        if(![3,4].includes(rf)||Math.abs(r-rf)!==2)return '瑞金爸爸靠窗坐，中间隔着一个人，给她递来一碗汤。'
+        if(!adjacent(rm,rf)||adjacent(rm,xm))return '瑞金妈妈挨着瑞金爸爸，两位妈妈没有坐在一起。'
+        if(!adjacent(x,r)||!adjacent(x,xm))return '瑞金记得，西贝先给他妈妈倒了茶，又转过身来给她夹菜。'
         return true
       }
       if(s.focus===-1){s.focus=i;return '拿起了「'+names[s.order[i]]+'」。再点另一张交换，或点原处放下。'}
@@ -557,7 +558,7 @@ chapters[3]={
       ;[s.order[i],s.order[old]]=[s.order[old],s.order[i]]
       s.focus=-1
     },
-    hints:['先找到门，再看左边两张靠窗的椅子。瑞金爸爸不能紧挨着瑞金。','瑞金爸爸在左上方，瑞金妈妈坐他下边。西贝给瑞金夹菜时，就坐在右下方。','从最上面开始，顺时针依次摆上西贝妈妈、西贝爸爸、西贝、瑞金、瑞金妈妈、瑞金爸爸。'],
+    hints:['先找到门，再看左边两张靠窗的椅子。瑞金爸爸不能紧挨着瑞金。','瑞金爸爸在左上方，瑞金妈妈坐他下边。西贝伸手给瑞金夹菜时，背后正对右边那面墙。','从最上面开始，顺时针依次摆上西贝妈妈、西贝、瑞金、瑞金妈妈、瑞金爸爸。'],
     after:[
       ['隔着一张桌子','西贝妈妈放下茶杯。她担心瑞金工作太忙，嫌两家住得太远，还问起婚后谁来照顾老人。她不同意他们结婚。\n\n“你们谈恋爱是一回事，结婚又是另一回事。”\n\n她说完这句，转头看向儿子。那一桌的人都在等西贝说话。','看向身旁'],
       ['一碗剔过刺的鱼','瑞金连替他解围的话都想好了。只要西贝说一句“妈，这些事我们回去一起商量”，她就接上一句“先吃饭，别让鱼凉了”。\n\n西贝低下头，仔细地替她挑掉鱼刺。他夹过来的每一样菜都是她爱吃的。\n\n那天，她一口都没吃下去。','坐上回家的车'],
