@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十三张底片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101718;color:#f6ead2;font:16px/1.82 system-ui,sans-serif}main{width:min(100%,690px);margin:auto;padding:0 16px 38px;position:relative}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{height:66px;font-size:13px;letter-spacing:2px}button{font:inherit;color:inherit;cursor:pointer;background:#ead4a908;border:1px solid #e6cd994b;padding:10px 16px;border-radius:6px;touch-action:manipulation;transition:.2s}button:hover,button.sel{background:#ffbf7326;border-color:#ffc880}button:active{transform:scale(.97)}nav button,footer button,.plain{background:none;border:none;padding:8px;font-size:14px}article{background:linear-gradient(145deg,#23302efc,#141e1efa);border:1px solid #b1dbed40;border-radius:10px;padding:clamp(17px,4vw,36px);box-shadow:0 24px 80px #06142655;animation:enter .5s ease-out}h1,h2,.quote{font-family:Songti SC,STSong,serif;font-weight:500;letter-spacing:.08em;margin:8px 0 16px;line-height:1.45}h1{font-size:clamp(36px,9vw,76px);letter-spacing:.14em;padding-left:.14em;text-shadow:0 5px 25px #101714}small,.gold{color:#ffbc7b;letter-spacing:.12em}p{white-space:pre-line;margin:13px 0 19px}aside{font-size:14px;color:#c5d3c9;white-space:pre-line}strong{color:#ffce96}footer{margin-top:16px;color:#d9d4c6}hr{border:none;border-top:1px solid #bfd2ed30;margin:20px 0}.primary{background:#f5bc7e;color:#252621;padding:12px 30px;border-radius:5px;border:none;font-weight:600;letter-spacing:2px}.primary:hover{background:#fff0cd}header{text-align:center;min-height:max(580px,calc(100svh - 110px));display:flex;flex-direction:column;justify-content:space-between;padding:4vh 0 1vh;text-shadow:0 2px 6px #101b19}@media(min-width:800px){header{padding-top:0}header p{margin:0}h1{font-size:min(7vw,8vh);margin-bottom:5px}}header small{letter-spacing:5px}header p{font:17px/1.8 Songti SC,serif;letter-spacing:2px}.quote{font-size:21px;color:#ffcf9c;white-space:pre-line}.grid{display:grid;gap:8px;margin:18px auto}.grid button{padding:9px 5px}.option{display:block;width:100%;text-align:left;margin:10px 0;padding:13px 15px}.option span{display:block;font-size:13px;color:#c2cfc9}.square button{aspect-ratio:1;padding:0;font-size:24px}.on{background:#ffcc84!important;color:#163431;box-shadow:0 0 20px #fbc87833}.piece{padding:0!important;overflow:hidden;line-height:0;border:2px solid transparent}.piece.sel{border-color:#ffcf80;transform:translateY(-7px)}svg{vertical-align:middle}.muted{opacity:.55}#msg{min-height:26px;color:#ffcc84;font-size:14px;margin-top:12px}#hint{white-space:pre-line}button:disabled{opacity:.5;cursor:default}.paper{padding:17px;background:#f2e2c2;color:#393129;border-radius:2px;box-shadow:3px 5px 0 #ad926a;font-family:Songti SC,serif;font-size:18px;margin:18px 0;white-space:pre-line}.photo{border:6px solid #eee0be;border-bottom-width:17px;margin:18px 0;position:relative;box-shadow:0 7px 17px #0005}.photo button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:40px;height:40px;padding:0;background:#172522aa;color:white;border:1px solid white}.photo button.sel{background:#ffc484;color:#432}#back{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,#6e442f,#122422 65%,#0b1415);overflow:hidden}#back svg{position:absolute;width:100%;height:100%;opacity:.19}body.home #back svg{opacity:1}#back:after{content:'';position:absolute;inset:0;background:linear-gradient(#071410ad,transparent 52%,#091211ed 90%)}@keyframes enter{from{opacity:0;transform:translateY(8px)}}@media(max-width:480px){body{font-size:15px}nav{height:56px}header p{font-size:15px;letter-spacing:1px}.grid{gap:5px}footer button{padding:6px}h2{font-size:24px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id="back"></div><main><nav><button onclick="home()">◉　银杏照相馆</button><button onclick="journal()">线索册　☰</button></nav><div id="page"></div></main>
+<script>
+const $=id=>document.getElementById(id),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>',go=(t,a)=>btn(t+'　→',a,'primary'),grid=(n,s,w=500,c='')=>'<div class="grid '+c+'" style="max-width:'+w+'px;grid-template-columns:repeat('+n+',1fr)">'+s+'</div>';
+let seed=17;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
+function room(view='0 0 600 330',cover=false){
+seed=88;let id='g'+view.split(' ')[0]+(cover?'c':'p')
+return `<svg width="100%" viewBox="${view}" ${cover?'preserveAspectRatio="xMidYMid slice"':''} xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="${id}" x2=".8" y2="1"><stop stop-color="#234846"/><stop offset="1" stop-color="#0e2021"/></linearGradient>
+<linearGradient id="${id}s" x2="0" y2="1"><stop stop-color="#659292"/><stop offset="1" stop-color="#ffe4a8"/></linearGradient>
+<radialGradient id="${id}a"><stop stop-color="#ffbf60" stop-opacity=".85"/><stop offset="1" stop-color="#ff9636" stop-opacity="0"/></radialGradient>
+<filter id="${id}f"><feTurbulence baseFrequency=".67" numOctaves="3"/></filter></defs>
+<rect x="-900" y="-650" width="2400" height="1600" fill="url(#${id})"/>
+${many(60,i=>`<path d="M${i*35-700} -500v980" stroke="#0a201f" opacity=".32"/>`)}
+<path d="M-400 275H1050V800H-400" fill="#382922"/>
+${many(18,i=>`<path d="M${i*70-300} 275l${(i-8)*60} 360" stroke="#191d19" stroke-width="2"/>`)}
+<rect x="54" y="12" width="207" height="211" fill="url(#${id}s)" stroke="#121e1b" stroke-width="12"/>
+<circle cx="185" cy="95" r="44" fill="#ffebb4"/>
+${many(18,i=>`<rect x="${57+i*11}" y="${125+rnd()*40}" width="12" height="62" fill="#557674"/>`)}
+<path d="M54 215V150L110 113 172 155V220H260M179 223V179L234 140 260 155V223" fill="#2c5051"/>
+${many(90,i=>`<path d="M${58+rnd()*197} ${20+rnd()*183}l-2 9" stroke="#fffae4" opacity=".48"/>`)}
+<path d="M54 12H261V223H54ZM122 12V223M191 12V223M54 78H261M54 147H261" stroke="#202f29" stroke-width="7" fill="none"/>
+<path d="M44 224H275M-10 288H628" stroke="#996343" stroke-width="7"/>
+<path d="M64 30L514 295H332L60 193Z" fill="#fff1bc" opacity=".09"/>
+<g transform="translate(480 55)"><rect width="83" height="107" fill="#966442"/><rect x="5" y="5" width="73" height="97" fill="#e1c898"/><rect x="11" y="12" width="61" height="76" fill="#466867"/><circle cx="41" cy="40" r="17" fill="#f3c477"/><path d="M11 88V58L34 44 66 77 72 69V88" fill="#182f30"/></g>
+<path d="M-100 0Q180 80 385 70T710 7" fill="none" stroke="#161c16" stroke-width="2"/>
+${many(3,i=>`<g transform="translate(${283+i*51} ${70-i*2}) rotate(${8-i*8})"><rect width="40" height="49" fill="#ddd0ab"/><rect x="4" y="4" width="32" height="34" fill="#385259"/><circle cx="20" cy="18" r="${6+i*2}" fill="#f6bd74"/><path d="M4 38L17 23 36 38" fill="#192d2c"/><rect x="17" y="-7" width="5" height="15" fill="#b58358"/></g>`)}
+<path d="M151 244H516V257H151ZM169 256H183V337H169ZM474 256H490V337H474Z" fill="#100f10"/><path d="M151 244L176 229H490L516 244Z" fill="#b97946"/>
+<g fill="#a55336" stroke="#37261d" stroke-width="2"><rect x="182" y="226" width="72" height="12"/><rect x="191" y="214" width="65" height="12" fill="#e6bf89"/><rect x="181" y="204" width="68" height="10" fill="#497272"/></g>
+<path d="M396 234H451M425 233L454 174 407 151" stroke="#181813" stroke-width="6" fill="none"/>
+<circle cx="385" cy="197" r="117" fill="url(#${id}a)"/><path d="M384 164L284 241H463L407 160" fill="#ffd47a" opacity=".17"/><path d="M374 156Q400 121 420 150L423 170Z" fill="#93391f"/><ellipse cx="398" cy="163" rx="25" ry="5" transform="rotate(15 398 163)" fill="#ffedac"/>
+<g transform="translate(277 196)"><rect x="14" width="35" height="12" rx="3" fill="#212426"/><rect y="6" width="69" height="38" rx="4" fill="#171c1d"/><rect y="6" width="69" height="10" fill="#dfc796"/><circle cx="36" cy="26" r="19" fill="#a78b63"/><circle cx="36" cy="26" r="15" fill="#0b1518"/><circle cx="36" cy="26" r="9" fill="#365352"/><circle cx="32" cy="22" r="3" fill="#ffdc99"/></g>
+<path d="M358 214H380L378 238H360Z" fill="#86b9ae"/><path d="M380 218q16 -2 0 14" stroke="#86b9ae" stroke-width="4" fill="none"/>
+${many(2,i=>`<g transform="translate(${i?550:85} 248)"><path d="M-34 0H34L25 52H-25Z" fill="#934b33"/>${many(13,j=>`<path transform="rotate(${rnd()*130-65})" d="M0 0Q-26 -45 0 -${55+rnd()*79}Q18 -55 0 0" fill="${['#264942','#456b50','#183937'][j%3]}"/>`)}</g>`)}
+${many(150,i=>`<circle cx="${rnd()*600}" cy="${rnd()*330}" r="${rnd()*1.4}" fill="#ffdc9b" opacity="${rnd()*.6}"/>`)}
+<rect x="-800" y="-600" width="2300" height="1500" filter="url(#${id}f)" opacity=".09"/></svg>`}
+function backdrop(){$('back').innerHTML=room(innerWidth<650?'130 -190 340 695':'-185 -218 970 704',true)}
+backdrop();onresize=backdrop
+const intro=[
+['21:07　雨夜','多出来的一张','明天，银杏照相馆就要拆了。\n\n你叫许禾，曾经是这里的学徒。今晚你来取最后一卷照片。原本，明天也是你和周屿办婚礼的日子。','柜台后，唐师傅正往纸箱里装东西。他把一只牛皮纸袋递给你。\n\n“六乘六的老相机，一卷拍十二张。你自己数。”\n\n你数了两次。十三张。','数到第十三张'],
+['21:12　暗房','没有底片的照片','前十二张，试衣镜、桌花、两个人挤在公交车最后一排。每一张都能在底片上找到。\n\n最后一张被裁成了五条。你认得那只绿杯子，杯沿上有个小缺口。它就在你的包里。','可你从没去过那间屋子。\n\n纸袋上有一行铅笔字。\n「若婚礼取消，请把这一张也交给许禾。」','拼回照片']]
+const cases=[
+['碎片','把照片放在透光台上。点两条纸片交换位置，让桌沿、窗框和晾相绳连起来。','从左边的盆栽和右边的挂画开始。','从左到右找窗户左侧、书、相机、台灯、挂画。','有人提前知道？','纸片严丝合缝。背面却有几块发黄的胶印，像是在纸上粘了好多年。\n\n你们订婚，才半年前。','照片比婚约更早。那行铅笔字却很新。'],
+['放大镜','照片里有四个可以放大的细节。逐个查看，记下反常之处。','点亮照片上的四个圆圈。','留意三个数字和一道比例不对的指纹。','杯子里的指纹','你把绿杯子从包里掏出来，拇指在杯口比了一下。照片里的指纹，几乎有半只杯子那么宽。\n\n“师傅，这屋子……有多大？”\n\n唐师傅没听见。他正在拆墙上的寄存柜。','照片上有巨大的指纹。相机、台灯和书上各有一位数。'],
+['寄存柜','柜门上的三个小图案磨花了。旁边有人刻了三句谜面。\n\n我先让黑夜有了颜色，\n再让一瞬间停住，\n最后把故事装订成册。','三个图案对应刚才放大的物件。可以翻看下方的勘查记录。','先找台灯，再找相机，最后找书。','旧物寄存单','柜里放着一本叫《以后的家》的手工册。封面上，你和周屿的名字并排写着。\n\n第一页却写着另一个日期。\n「十年前，市少年宫，星期六。」\n\n那时你还不认识他。','《以后的家》比这段恋爱早了好几年。封面换过，内页还在。'],
+['倒着走的钟','手工册的末尾夹了四张没有日期的票据。按发生顺序点选，找出婚礼停在哪一步。\n\n试衣那天才选定桌花。花店收到订金后，两家人才第一次见面。退订在那次见面之后。','先找唯一能决定花材的那一天。','试衣、花店收款、两家见面、退订。','空着的那一栏','见面那天，周屿的妈妈说：“我不同意你们结婚。”\n\n后来你问他：“我们能不能商量一下，接下来怎么办？”\n\n他说：“先把场地退了吧。”\n\n退订表上有一栏「以后改到哪天」。那一栏一直空着。两周后，你们分了手。','反对是长辈说出口的。退订是两个人之间发生的。'],
+['双重曝光','你曾把那晚的几句话记在收据背面。把亲历的事、对心思的猜测和自己的感受分开，看看它们各自在说什么。','录音或镜头能留下的，是亲历的事。心里的疼也是真的。','“我很……”描述感受。“一定”“注定”常把推测说成了定论。','那天他到底爱不爱我？','“师傅，拍了这么多年人，能从照片里看出谁更爱谁吗？”\n\n“看不出来。只能看见那天下雨，有人把伞往你这边挪了挪。”\n\n你记得那把伞。也记得退订那天，自己一个人拿着两张身份证，坐了四十分钟。','我可以珍惜那把伞，也可以承认，后来那四十分钟我很孤单。'],
+['一张双人票','手工册里有一架双人相机。要拍照，两个快门都得有人按。把六张行动卡放到相应的位置。','判断谁能独自做出这个决定。','我能提出需要，他能表达意愿。达成约定要两个人都同意。','两个快门','你试着把手伸到另一边。两只手刚好够到，可那样一来，镜头前就没有人了。\n\n你笑了一下，又有点想哭。\n\n“原来我当时那么累，是因为一直在想，我还能替我们俩做点什么。”','我能说出自己的需要，也能观察对方愿意承担什么。'],
+['暗房停电','啪。楼里的灯全灭了。唐师傅在楼下喊：“备用电箱在门边，开关有点串线！”\n\n每按一格，它和上下左右都会反转。把九盏灯全部点亮。','每个开关按两次就会抵消。试试只按四个不同的开关。','复原后，按左上、正上、中心、右下。','小得可以捧起来','灯亮了。置物架上有一栋纸房子。你把眼睛凑近窗户。\n\n绿杯子是牙膏盖做的。相机是一块涂黑的橡皮。所谓巨大的指纹，只是有人在颜料没干时碰了一下。\n\n原来这间屋子，只有鞋盒那么大。','这张照片拍的是一间微缩房。杯子上的指纹解释了比例。'],
+['三名制作者','屋底有张分工表，名字被水洇开了。按线索还原每个人的工作，每项只分给一人。\n\n① 拍照和造房都在模型教室完成，唐师傅没进过那间教室。\n② 小满离开时，胶水还没干。\n③ 模型干透才拍照，按快门的人最后一个离开教室。','先确定唐师傅的工作，再看谁先离开了教室。','许禾拍摄，小满造房，唐师傅冲洗。','取景框后面的人','你在屋底摸到一条胶带。揭开，是一格旧底片。边缘有一道月牙形的划痕。你学摄影那年，相机后盖上有颗松动的螺丝，每格都会划出同一轮月亮。\n\n第十三张，是你自己拍的。','这卷胶片只有十二格。多出来的照片来自十年前的另一卷。'],
+['剪掉的边缘','原来的照片被裁去了一圈。纸上写着八个方位，墨水却晕掉了两处。从月牙出发，每步一格，不走回头路。读出八个字。','起点也要读。第一个墨点如果向右走，后面就到墙边了。','依次经过左上、上中、中心、中右、右下、下中、左下、中左。','原来的题目','「我想开间照相馆呀」\n\n十七岁的你，把这句话写在照片底下。那是少年宫的命题作业，叫《十年以后》。\n\n你终于记起来了。窗边原本放的是一台放大机。订婚以后，你把照片裁小，贴进婚礼手工册，旁边画了一张双人沙发。','在想象两个人的家以前，我已经想过自己想过怎样的日子。']]
+const objects=['书脊上烫着数字 2。页边是一整块，没有纸缝。','机身底部有个 7。镜头上找不到倒影。','灯罩内侧写着 4。灯线在半空断了。','绿杯口的缺口旁，有一枚几乎占了半只杯子的指纹。']
+const sets=[
+[['他一定从来没有爱过我',1,'“从来”概括了他全部的内心，照片给不了这个答案。'],['他说，先把场地退了吧',0,'这是你听到的原话。'],['我很委屈，也很想他',2,'两种感受可以同时在。'],['他妈妈不同意，说明我不够好',1,'前半句能被听见，后半句是从别人的意见推出来的自我评价。'],['那天我独自去办了退订',0,'可以核对那天谁在场。'],['想到明天，我有点害怕',2,'这是对自己当下感受的描述。']],
+[['提出想一起谈谈未来',0,'提出请求是我能做的，回答权在对方。'],['决定他愿不愿与家人谈',1,'只有他能决定自己是否愿意。'],['商定两个人都接受的婚期',2,'这需要两份同意。'],['决定今晚先不看旧照片',0,'我可以安排自己的时间。'],['说清他自己想不想结婚',1,'他要为自己的表达负责。'],['达成一份双方认可的分工',2,'我能写草案，达成共识还需要对方参与。']]]
+const crossroads=[
+['谁陪你打开这本册子？','你在封底摸到小满写的电话号码。订婚后，你把这本册子交给她，请她帮忙布置婚礼的照片墙。你们上次说话，还是请她做伴娘。',['拨给小满','“我今天不想讲经过。你能陪我翻几页吗？”','电话那头传来切菜声。小满把手机架到砧板旁。“好呀。要是听见我哭，是洋葱。”'],['和唐师傅一起','“您坐一会儿吧，我不太想一个人看。”','师傅搬来两把矮凳。他没问婚礼，只把屋里唯一的靠垫推给你。'],['自己看一会儿','把门虚掩着，留一点安静。','你把热茶捂在手里。隔着门，能听见师傅把相框一个个包进报纸。']],
+['明天空出来了','手机还在提醒你，明早七点化妆。你取消了提醒。明天原本有一百二十位客人，现在可以只安排一件小事。',['想有人陪我吃早饭','约小满去巷口的馄饨店。','小满回了一张手绘地图。她在馄饨店旁边画了一条长凳，写着“吃不下就来这儿坐坐”。'],['想再睡一会儿','把明早所有闹钟都关掉。','你把遮光帘的挂钩重新挂好。明早几点醒，明早再说。'],['想认真告个别','留点时间，把桌花带回家。','花店还留着一把白桔梗。你请店员把它们包成小小的一束，不要缎带。']],
+['最后一张相纸','唐师傅说，只剩一张相纸了。你可以用它冲印任何一个画面。',['雨里的两个人','留下那把曾经偏向我的伞。','你在背面只写下那天的日期。曾经有过一个好下午，这张照片不必替后来发生的事作证。'],['十七岁的房间','这次，把边缘也洗出来。','放大机旁边还有一行小字。“每周三下午，给附近的老人免费拍照。”你笑了。那时候连星期几都想好了。'],['此刻的我','把相机放在窗台，按下自拍。','快门响的时候你刚好低头，眼睛有点肿，手里捧着那只杯子。你决定不重拍。']]]
+const key='silver13-v1',fresh=()=>({n:0,stage:'start',choices:[],skips:[]})
+let S=fresh(),local=true
+try{S=JSON.parse(localStorage.getItem(key))||S}catch{local=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{local=false}}
+function show(s,cover=false){document.body.className=cover?'home':'';$('page').innerHTML=cover?s:'<article>'+s+'</article>';scrollTo(0,0)}
+function home(){save();show(`<header><div><small>银杏照相馆　·　闭店前夜</small><h1>第十三张底片</h1><p>一卷只能拍十二张的胶卷。<br>为什么，洗出了十三张？</p></div><div>${go(S.stage=='start'?'推门进去':S.stage=='end'?'再看结局':'继续调查','render()')}<br>${btn('游玩说明','about()','plain')}${S.stage!='start'?btn('重新开始','restart()','plain'):''}<aside>三幕互动推理　 /　 九道谜题　 /　 ${local?'本机存档':'本次会话'}</aside></div></header>`,true)}
+function about(){show('<h2>进门之前</h2><p>这里有一场取消的婚礼，也有一段走到尽头的恋爱。如果今天不想碰这些事，改天来就好。</p><p>没有倒计时。每道谜题都能获得两次提示，也可以直接看剧情。三次选择会改变陪伴你的人、明早的安排和最后一张照片。选什么都能看完故事。</p><aside>游戏离线运行，不收集你的经历。浏览器允许时，自动在本机保存章节和选择。中途离开会重置当前谜题。</aside><hr>'+go('回到门口','home()'))}
+function restart(){show('<h2>从头再来？</h2><p>这会替换当前的进度和选择。</p>'+btn('保留进度','home()')+' '+go('重新开始','S=fresh();render()'))}
+function journal(){let n=S.n+Number(['reveal','choice','response'].includes(S.stage));show('<small>银杏照相馆　/　个人记录</small><h2>线索册</h2>'+(!n?'<p>第一条线索，藏在一张被剪开的照片里。</p>':'')+many(n,i=>'<hr><small>0'+(i+1)+'　'+cases[i][0]+(S.skips.includes(i)?' · 略过机关':'')+'</small><p>'+cases[i][6]+'</p>'+(i==1?'<aside>'+objects.join('\n')+'</aside>':'')+(i%3==2&&S.choices[(i-2)/3]!=null?'<div class="paper">'+crossroads[(i-2)/3][2+S.choices[(i-2)/3]][0]+'</div>':''))+btn('回到门口','home()')+' '+go('回到故事','render()'))}
+function stage(t){S.stage=t;render()}
+function render(){
+save()
+let {stage:t,n}=S,k=Math.floor(n/3),r=cases[n],c=crossroads[k],tag='<small>'+['第一幕　陌生的家','第二幕　两个人的快门','第三幕　画框以外'][k]+'　 /　0'+(n+1)+'</small>'
+if(t=='start'||t=='intro'){let [time,title,a,b,next]=intro[+(t=='intro')];return show('<small>'+time+'</small><h2>'+title+'</h2><p>'+a+'</p>'+(t=='start'?'<div class="paper">冲印单　№ 0413<br>底片　12 格　　相片　13 张</div>':'')+'<p>'+b+'</p>'+go(next,t=='start'?"stage('intro')":"stage('play')"))}
+if(t=='play'){show(tag+'<h2>'+r[0]+'</h2>'+lead(n)+'<p>'+r[1]+'</p><div id="board"></div><div id="msg" role="status"></div><aside id="hint"></aside><footer>'+btn('复原','reset()')+btn('给我提示','hint()')+btn('略过机关 ↗','solve(true)')+'</footer>');reset();return}
+if(t=='reveal')return show(tag+'<h2>'+r[4]+'</h2>'+(n==0||n==6?'<div class="photo">'+room()+'</div>':'')+'<p>'+r[5]+'</p><hr><aside>线索册新增</aside><p class="quote">'+r[6]+'</p>'+go(n%3==2?'停留片刻':'继续调查','next()'))
+if(t=='choice')return show(tag+'<h2>'+c[0]+'</h2><p>'+c[1]+'</p>'+many(3,i=>btn(c[i+2][0]+'<span>'+c[i+2][1]+'</span>','choose('+i+')','option')))
+if(t=='response'){let v=c[2+S.choices[k]];return show(tag+'<h2>'+v[0]+'</h2><p>'+v[2]+'</p>'+go(['翻到最后几页','回到暗房','看最后一页'][k],'advance()')+' '+btn('换个选择',"stage('choice')",'plain'))}
+if(t=='truth')return show('<small>23:48　关门之前</small><h2>那个写字的人</h2><p>“所以，您怎么会提前知道婚礼取消？”\n\n唐师傅愣了一下，翻过纸袋。“小满昨天让我写的。她听说你们分开了，又怕消息没弄准，才多写了个‘若’。”\n\n“你俩当年说好，十年后再来取作业。她昨天来拆模型，找到了你裁下来的边角，还提醒我去纸房子底下找底片。”</p><p>那五条照片，是小满从手工册上沿着五道折痕揭下来的。胶水粘得太牢，她花了一下午，才把你当年拍的房间完整地取下来。</p><div class="paper">小满的留言\n\n阿禾，我还记得，你以前说想有一间自己的暗房。现在还想吗？\n\n变了也行。我现在都不想当建筑师了。</div>'+go('走进暗房',"stage('choice')"))
+if(t=='end')ending()
+}
+function lead(n){let a=S.choices[0],b=S.choices[1];return '<aside>'+(['唐师傅递给你一双白手套。','你在抽屉里找到一枚放大镜。','柜子上锁了。三位数，试错也不会锁死。',['小满听见纸响，轻声说：“你念，我帮你记。”','唐师傅扶住册脊，免得它散开。','屋里只剩下纸页翻动的声音。'][a],'收据上有几行字，被你描得很重。','相机的两枚按钮隔着一张桌子。','窗外最后一班公交车开走了。',['小满发来一条消息。“馄饨加不加香菜？”你忽然记起她小时候做手工的样子。','你打了个呵欠。再解开这两个谜，就可以回去睡个好觉了。','你发现窗台上的小花瓶里，插的也是白桔梗。'][b],'唐师傅把旧底片塞进放大机。'][n])+'</aside>'}
+function next(){if(S.n%3==2)stage(S.n==8?'truth':'choice');else advance()}
+function choose(i){S.choices[Math.floor(S.n/3)]=i;stage('response')}
+function advance(){S.n++;stage(S.n==9?'end':'play')}
+function solve(skip=false){if(skip)S.skips.push(S.n);stage('reveal')}
+let x,j,h,sel,note
+function flip(i){for(let q=0;q<9;q++)if(Math.abs(q%3-i%3)+Math.abs(Math.floor(q/3)-Math.floor(i/3))<=1)x[q]=1-x[q]}
+function reset(){x=[];j=h=0;sel=-1;note='';$('hint').textContent='';if(!S.n)x=[3,0,4,2,1];if(S.n==6){x=Array(9).fill(1);[0,1,4,8].forEach(flip)}draw()}
+function hint(){$('hint').textContent=cases[S.n][h++?3:2]}
+const path=[0,1,4,5,8,7,6,3],letters='我想光呀开间馆相照',tickets=['场地退订回执','桌花订金收据','礼服试穿单','两家聚餐账单'],jobs=['拍照','造房','冲洗']
+function draw(){
+let n=S.n,s='',pick=(v,i,c='')=>btn(v,'act('+i+')',c),back=btn('↶　上一步','undo()','plain')
+if(!n)s=grid(5,many(5,i=>pick(room(x[i]*120+' 0 120 330'),i,'piece '+(sel==i?'sel':''))),560)+'<aside>已交换 '+j+' 次　·　再点一次可以取消选中</aside>'
+if(n==1)s='<div class="photo">'+room()+many(4,i=>'<button class="'+(x.includes(i)?'sel':'')+'" style="left:'+ [35,51,67,62][i]+'%;top:'+ [67,66,44,77][i]+'%" onclick="act('+i+')">'+(x.includes(i)?'✓':'+')+'</button>')+'</div>'+x.map(i=>'<aside>◇　'+objects[i]+'</aside>').join('')+(x.length==4?go('收起放大镜','solve()'):'')
+if(n==2)s='<details><summary>勘查记录</summary><aside>'+objects.join('\n')+'</aside></details><div class="paper" style="text-align:center;letter-spacing:16px">'+x.join('')+'＿'.repeat(3-x.length)+'</div>'+grid(3,many(9,i=>pick(i+1,i+1))+pick('清空',-1)+pick('0',0)+pick('开锁',10),300)
+if(n==3)s='<div class="paper">'+(x.map(i=>tickets[i]).join(' → ')||'最早的一张是……')+'</div>'+grid(2,many(4,i=>pick(tickets[i],i,x.includes(i)?'muted':'')))+back
+if(n==4||n==5){let q=sets[n-4][j];s='<small>0'+(j+1)+' / 06</small><div class="paper">'+q[0]+'</div>'+grid(3,(n==4?['亲历的事','我的推测','我的感受']:['我决定','他决定','共同决定']).map((v,i)=>pick(v,i)).join(''))}
+if(n==6)s=grid(3,many(9,i=>pick(x[i]?'✦':'○',i,x[i]?'on':'')),265,'square')+'<aside style="text-align:center">亮灯 '+x.reduce((a,b)=>a+b)+' / 9　 ·　 已按 '+j+' 次</aside>'
+if(n==7)s=many(3,i=>'<div class="row"><b>'+['许禾','小满','唐师傅'][i]+'</b><div style="width:76%">'+grid(3,jobs.map((v,q)=>pick(v,i*3+q,x[i]==q?'sel':'')).join(''))+'</div></div>')+pick('核对分工',9,'primary')
+if(n==8)s='<div class="paper">☾　→　？　→　↓　←　？　↑<br>'+x.map(i=>letters[i]).join(' ')+'</div>'+grid(3,many(9,i=>pick((i==0?'☾':'')+letters[i],i,x.includes(i)?'on':'')),265,'square')+back
+$('board').innerHTML=s;$('msg').textContent=note
+}
+function undo(){x.pop();note='';draw()}
+function act(i){
+note=''
+switch(S.n){
+case 0:if(sel<0)sel=i;else{if(i!=sel){[x[sel],x[i]]=[x[i],x[sel]];j++}sel=-1;if(x.join('')=='01234')return solve()}break
+case 1:if(!x.includes(i))x.push(i);break
+case 2:if(i==-1)x=[];else if(i==10){if(x.join('')=='472')return solve();note='锁芯没转动。再看看三句谜面的顺序。';x=[]}else if(x.length<3)x.push(i);else note='已输满三位，可以开锁或清空。';break
+case 3:if(!x.includes(i))x.push(i);if(x.length==4){if(x.join('')=='2130')return solve();note='有张票据太早出现了。可以撤回或复原。'}break
+case 4:case 5:let q=sets[S.n-4][j];if(i==q[1]){if(++j==6)return solve();note='上一张 · '+q[2]}else note=q[2]+' 再选一次吧。';break
+case 6:flip(i);j++;if(x.every(Boolean))return solve();break
+case 7:if(i==9){if(x.join('')=='012'&&x.length==3)return solve();note='再看看胶水干透时，谁还留在教室里。'}else x[Math.floor(i/3)]=i%3;break
+case 8:if(!x.length?i==0:!x.includes(i)&&Math.abs(i%3-x.at(-1)%3)+Math.abs(Math.floor(i/3)-Math.floor(x.at(-1)/3))==1&&[null,1,null,1,3,-1,null,-3][x.length]===([2,6].includes(x.length)?null:i-x.at(-1))){x.push(i);if(x.length==8)return solve()}else note='这一步走不通。试试退回上一步，检查墨迹下的方向。';break
+}draw()}
+function ending(){
+let [a,b,c]=S.choices
+show('<small>尾声　 /　 '+['有雨的下午','星期三的照相馆','不重拍的肖像'][c]+'</small><h2>第二天，早上</h2><p>'+['小满在电话里陪你走完回家的路。挂断前，她说：“以后也能打，没事的时候也能打。”','昨夜离开前，唐师傅给了你那只旧靠垫。他说，等你找到舒服的椅子，再还也行。','昨夜你在暗房里独自坐到雨停。出门时，师傅给你留的那杯茶还温着。'][a]+'</p><p>'+['你和小满分吃一碗馄饨。经过花店时，你还是忍不住往里看。小满把脚步放慢了，等你看够。','你醒来已经十点。原定仪式开始的时间到了。你裹着被子哭了一会儿，后来起身，给自己煎了个蛋。','你把桔梗插进绿杯子。花枝歪向窗户，正好挡住了杯口的小缺口。原本要放一百二十套餐具的早上，你只洗了一只杯子。'][b]+'</p><p>'+['照片里的他笑得很真。你把它收进相册，给这段日子留了一页。翻过去，后面还有厚厚一叠空白。','你把那张完整的照片贴在窗边。开照相馆的事还没想好。你只决定，下个星期三，带相机出去走走。','你把自拍递给小满看。她问：“这张叫什么？”你想了半天，写下今天的日期。以后再看到，就会记起这天你是怎么过的。'][c]+'</p><hr><aside>许禾的手记</aside><div class="paper">我一直以为，我只是在想他。\n\n今天才发现，我还想念那个原本会在今天穿上婚纱的自己。她为那一天忙了那么久，我也想抱一抱她。\n\n我不知道他有多爱我。我知道我想要的，是遇见难处时，有个人愿意坐下来，和我一起想办法。\n\n至于我值不值得被爱，那天的饭桌上，谁也没有资格替我决定。</div><p class="quote">今天先过到这里。明天的事，明天再想。</p>'+go('布置自己的房间','decorate()')+'<br>'+btn('重选最后一张照片','S.n=8;stage("choice")'.replaceAll('"',"'"),'plain'))
+}
+let kept
+function decorate(){
+kept=S.kept||[0,1,2]
+show('<small>番外　/　十年以后的房间</small><h2>这一次，由你来布置</h2><p>十七岁的许禾给自己画了一张桌子。如果这是你的房间，你想给什么留个位置？点物件可以收起或摆回。</p><div id="desk"></div>'+go('记下这个房间','finishRoom()')+btn('直接散场','epilogue()','plain'))
+desk()
+}
+function desk(){
+let pic=room(),words=['几本书 · 好奇','相机 · 创作','绿杯子 · 日常']
+for(let [i,a,b] of [[0,'<g fill="#a55336"','<path d="M396'],[1,'<g transform="translate(277','<path d="M358'],[2,'<path d="M358','<g transform="translate(550']]){
+if(!kept.includes(i))pic=pic.slice(0,pic.indexOf(a))+pic.slice(pic.indexOf(b))
+}
+$('desk').innerHTML='<div class="photo">'+pic+'</div>'+grid(3,many(3,i=>btn(words[i],'toggle('+i+')',kept.includes(i)?'sel':'')))+'<aside>'+(kept.length?kept.map(i=>['还有什么是我一直好奇，想找时间学的？','哪怕没有人点赞，我也会喜欢拍什么？','明天，能为自己准备一顿什么样的早餐？'][i]).join('\n'):'先空着。留一点还没想好用来做什么的地方。')+'</aside><hr>'
+}
+function toggle(i){kept=kept.includes(i)?kept.filter(v=>v!=i):[...kept,i];desk()}
+function finishRoom(){S.kept=kept;save();epilogue()}
+function epilogue(){show('<small>散场以后　/　可选</small><h2>如果你也有一张空白相纸</h2><p>有没有一件以前喜欢、最近却很少做的小事？可以只在心里想一想。</p><div class="paper">如果现在什么也想不到，也可以。</div><p>故事到这里就结束了。你不用跟许禾有同样的答案，更不用在今天想通什么。</p><hr>'+go('回到门口','home()')+' '+btn('翻看线索册','journal()'))}
+home()
+</script></html>
